@@ -593,7 +593,7 @@
         if (!me) return;                     // user за экраном: оставляем прежний выбор
 
         let best = null, bestSpot = null, bestD = Infinity, currentD = Infinity;
-        document.querySelectorAll(".marker").forEach((m) => {
+       document.querySelectorAll(".marker:not(.user-marker):not(.fonar-holder)").forEach((m) => {
             const p = lngLatOf(m, box);
             if (!p) return;
             const d = me.distanceTo(p);
