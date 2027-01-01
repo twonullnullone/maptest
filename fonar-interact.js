@@ -619,12 +619,29 @@
     }
 
     // забираем 3D-сцену из fonar.js в свой маркер, который можно переносить
-    function takeLamp() {
-        const scene = document.querySelector(".fonar-3d-marker:not(.fonar-holder) .fonar-scene");
-        if (!scene) return;
-        holder.style.cssText += scene.parentElement.style.cssText.match(/--fonar-perspective:[^;]+;/)?.[0] || "";
-        holder.replaceChildren(scene);
-    }
+  function takeLamp() {
+    const original = document.querySelector(
+        ".fonar-3d-marker:not(.fonar-holder) .fonar-scene"
+    );
+
+    if (!original) return;
+
+    const source = original.parentElement;
+
+    // Сохраняем параметры исходной 3D-сцены
+    const computed = getComputedStyle(source);
+
+    holder.style.setProperty(
+        "--fonar-perspective",
+        computed.getPropertyValue("--fonar-perspective")
+    );
+
+    holder.style.perspective = computed.perspective;
+    holder.style.transformStyle = "preserve-3d";
+
+    // Переносим сцену без изменения её CSS
+    holder.replaceChildren(original);
+}
 
     function wantedShift(parts, user) {
         const rects = [user, ...user.querySelectorAll("*")]
