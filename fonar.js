@@ -689,6 +689,12 @@ fonarMarker = new window.maplibregl.Marker({
 })
     .setLngLat([FONAR.lng, FONAR.lat])
     .addTo(map);
+
+
+
+window.fonarMarker = fonarMarker;
+window.fonarElement = fonarElement;
+
         // =====================================
         // ROTATION
         // =====================================
